@@ -135,12 +135,12 @@ export function CampaignModal({ campaignId, onClose, onUpdated }: CampaignModalP
                     <XAxis
                       dataKey="daily_spend"
                       tick={{ fill: "#94a3b8", fontSize: 11 }}
-                      tickFormatter={(v: number) => `$${Math.round(v)}`}
+                      tickFormatter={(v: number) => `₹${Math.round(v)}`}
                     />
                     <YAxis
                       yAxisId="rev"
                       tick={{ fill: "#94a3b8", fontSize: 11 }}
-                      tickFormatter={(v: number) => `$${Math.round(v)}`}
+                      tickFormatter={(v: number) => `₹${Math.round(v)}`}
                     />
                     <YAxis
                       yAxisId="mroas"
@@ -167,7 +167,7 @@ export function CampaignModal({ campaignId, onClose, onUpdated }: CampaignModalP
                       yAxisId="rev"
                       type="monotone"
                       dataKey="predicted_revenue"
-                      name="Predicted D30 Rev ($)"
+                      name="Predicted D30 Rev (₹)"
                       stroke="#10b981"
                       strokeWidth={2.5}
                       dot={false}
@@ -199,7 +199,7 @@ export function CampaignModal({ campaignId, onClose, onUpdated }: CampaignModalP
             >
               <div>
                 <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 4 }}>
-                  Daily Budget Cap ($)
+                  Daily Budget Cap (₹)
                 </div>
                 <input
                   type="number"

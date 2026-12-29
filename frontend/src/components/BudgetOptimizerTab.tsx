@@ -248,7 +248,7 @@ export function BudgetOptimizerTab({
                   <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
                   <YAxis
                     tick={{ fill: "#94a3b8", fontSize: 11 }}
-                    tickFormatter={(v: number) => `$${v}`}
+                    tickFormatter={(v: number) => `₹${v}`}
                   />
                   <Tooltip
                     contentStyle={{
@@ -259,8 +259,8 @@ export function BudgetOptimizerTab({
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="current" name="Current Cap ($)" fill="#64748b" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="optimized" name="Optimal Cap ($)" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="current" name="Current Cap (₹)" fill="#64748b" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="optimized" name="Optimal Cap (₹)" fill="#10b981" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

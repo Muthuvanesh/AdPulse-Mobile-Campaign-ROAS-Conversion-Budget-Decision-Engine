@@ -128,14 +128,14 @@ export function OverviewTab({
                 <YAxis
                   yAxisId="left"
                   tick={{ fill: "#94a3b8", fontSize: 11 }}
-                  tickFormatter={(v: number) => `$${Math.round(v / 1000)}k`}
+                  tickFormatter={(v: number) => `₹${Math.round(v / 1000)}k`}
                 />
                 <YAxis
                   yAxisId="right"
                   orientation="right"
                   tick={{ fill: "#94a3b8", fontSize: 11 }}
                   tickFormatter={(v: number) =>
-                    chartMode === "roas" ? `${v.toFixed(1)}x` : `$${v.toFixed(0)}`
+                    chartMode === "roas" ? `${v.toFixed(1)}x` : `₹${v.toFixed(0)}`
                   }
                 />
                 <Tooltip
@@ -150,7 +150,7 @@ export function OverviewTab({
                 <Bar
                   yAxisId="left"
                   dataKey="spend"
-                  name="Daily Spend ($)"
+                  name="Daily Spend (₹)"
                   fill="rgba(56, 189, 248, 0.45)"
                   radius={[4, 4, 0, 0]}
                 />
@@ -181,7 +181,7 @@ export function OverviewTab({
                     yAxisId="right"
                     type="monotone"
                     dataKey="cpa"
-                    name="Paid CPA ($)"
+                    name="Paid CPA (₹)"
                     stroke="#f59e0b"
                     strokeWidth={2.5}
                     dot={false}

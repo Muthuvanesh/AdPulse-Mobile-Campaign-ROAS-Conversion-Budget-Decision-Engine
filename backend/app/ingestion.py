@@ -68,7 +68,7 @@ def _parse_date(val: Any) -> date:
 def _safe_float(val: Any, default: float = 0.0) -> float:
     if val is None or (isinstance(val, float) and pd.isna(val)) or str(val).strip() == "":
         return default
-    return float(str(val).replace("$", "").replace(",", "").strip())
+    return float(str(val).replace("$", "").replace("₹", "").replace("INR", "").replace(",", "").strip())
 
 
 def _safe_int(val: Any, default: int = 0) -> int:

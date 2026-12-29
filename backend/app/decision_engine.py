@@ -128,7 +128,7 @@ def evaluate_campaigns_and_decisions(
             priority = PriorityLevel.HIGH
             rec_budget = round(cur_budget * 0.80, 2)
             reasons.append(
-                f"7d CPA surged +{cpa_delta_pct:.1f}% (now ${_safe_div(rec_spend, rec_conv):.2f}), compressing 7d ROAS to {rec_roas:.2f}x."
+                f"7d CPA surged +{cpa_delta_pct:.1f}% (now ₹{_safe_div(rec_spend, rec_conv):,.2f}), compressing 7d ROAS to {rec_roas:.2f}x."
             )
             reasons.append("Apply tighter tCPA/tROAS bid cap and reduce daily budget by 20% to curb auction overbidding.")
         elif d30_roas >= target_roas * 1.12 and marginal_roas >= max(0.85, target_roas * 0.78) and utilization_pct >= 85.0:

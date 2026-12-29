@@ -1,26 +1,31 @@
 import { DecisionAction, PriorityLevel } from "../types";
 
 export function fmtCurrency(val: number, decimals = 0): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(val);
 }
 
 export function fmtCompactCurrency(val: number): string {
-  if (Math.abs(val) >= 1_000_000) {
-    return `$${(val / 1_000_000).toFixed(2)}M`;
+  const abs = Math.abs(val);
+  const sign = val < 0 ? "-" : "";
+  if (abs >= 10_000_000) {
+    return `${sign}₹${(abs / 10_000_000).toFixed(2)} Cr`;
   }
-  if (Math.abs(val) >= 1_000) {
-    return `$${(val / 1_000).toFixed(1)}k`;
+  if (abs >= 100_000) {
+    return `${sign}₹${(abs / 100_000).toFixed(2)} L`;
+  }
+  if (abs >= 1_000) {
+    return `${sign}₹${(abs / 1_000).toFixed(1)}k`;
   }
   return fmtCurrency(val, 0);
 }
 
 export function fmtNumber(val: number): string {
-  return new Intl.NumberFormat("en-US").format(Math.round(val));
+  return new Intl.NumberFormat("en-IN").format(Math.round(val));
 }
 
 export function fmtRoas(val: number): string {
